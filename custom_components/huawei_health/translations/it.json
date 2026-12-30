@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Accesso con HUAWEI ID (server europei)",
+        "description": "**1.** Apri la pagina di accesso in un browser su PC:\n\n[{authorize_url}]({authorize_url})\n\n**2.** Accedi, poi premi **F12** e **Ctrl+Shift+M** (vista smartphone) e ricarica la pagina. Senza la vista smartphone il pulsante di consenso non risponde al mouse.\n\n**3.** Premi il pulsante per consentire. La pagina sembrerà ferma: è previsto.\n\n**4.** Premi Invia e nella schermata successiva incolla la riga con il codice."
+      },
+      "code": {
+        "title": "Incolla il codice",
+        "description": "In **F12 → Console** cerca la riga che inizia con `Failed to launch 'hms://redirect_url?code=`, copiala intera e incollala qui sotto.\n\nIl codice vale una sola volta e scade dopo pochi minuti. Non condividerlo con nessuno."
+      },
+      "reauth_confirm": {
+        "title": "Serve un nuovo accesso",
+        "description": "La sessione di **{account}** è scaduta.\n\n**1.** Apri la pagina di accesso in un browser su PC:\n\n[{authorize_url}]({authorize_url})\n\n**2.** Accedi, poi premi **F12** e **Ctrl+Shift+M** (vista smartphone) e ricarica la pagina. Senza la vista smartphone il pulsante di consenso non risponde al mouse.\n\n**3.** Premi il pulsante per consentire. La pagina sembrerà ferma: è previsto.\n\n**4.** Premi Invia e nella schermata successiva incolla la riga con il codice."
+      }
+    },
+    "abort": {
+      "already_configured": "Questo account è già configurato.",
+      "reauth_successful": "Fatto: accesso rinnovato.",
+      "unsupported_import": "La configurazione YAML non è supportata."
+    },
+    "error": {
+      "no_code": "Nessun codice trovato: serve la riga con hms://redirect_url?code=...",
+      "invalid_code": "Huawei ha rifiutato il codice (usato, scaduto o account diverso). Riapri la pagina di accesso e riprova.",
+      "cannot_connect": "Server Huawei europei non raggiungibili.",
+      "unknown": "Errore sconosciuto: controlla il registro di Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni account",
+        "description": "Le modifiche si applicano subito.",
+        "data": {
+          "update_interval": "Intervallo di aggiornamento (minuti)",
+          "history_days": "Giorni di dati giornalieri",
+          "workout_days": "Giorni in cui cercare allenamenti",
+          "enable_workouts": "Leggi gli allenamenti",
+          "enable_health_metrics": "Leggi battito, sonno e stress",
+          "device_code": "Codice di un solo dispositivo (0 = tutto l'account)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "steps": {
+        "name": "Passi oggi"
+      },
+      "distance": {
+        "name": "Distanza oggi"
+      },
+      "calories": {
+        "name": "Calorie oggi"
+      },
+      "activity_duration": {
+        "name": "Attività oggi"
+      },
+      "walking_duration": {
+        "name": "Camminata oggi"
+      },
+      "active_hours": {
+        "name": "Ore attive oggi"
+      },
+      "moderate_high_intensity_minutes": {
+        "name": "Minuti di attività intensa oggi"
+      },
+      "step_goal": {
+        "name": "Obiettivo passi"
+      },
+      "resting_heart_rate": {
+        "name": "Battito a riposo"
+      },
+      "heart_rate": {
+        "name": "Battito"
+      },
+      "max_heart_rate": {
+        "name": "Battito massimo oggi"
+      },
+      "min_heart_rate": {
+        "name": "Battito minimo oggi"
+      },
+      "sleep_duration": {
+        "name": "Durata sonno"
+      },
+      "sleep_deep": {
+        "name": "Sonno profondo"
+      },
+      "sleep_rem": {
+        "name": "Sonno REM"
+      },
+      "sleep_light": {
+        "name": "Sonno leggero"
+      },
+      "sleep_awake": {
+        "name": "Sveglio durante il sonno"
+      },
+      "sleep_score": {
+        "name": "Punteggio sonno"
+      },
+      "sleep_efficiency": {
+        "name": "Efficienza del sonno"
+      },
+      "sleep_hrv": {
+        "name": "HRV nel sonno"
+      },
+      "sleep_spo2": {
+        "name": "SpO2 nel sonno"
+      },
+      "stress": {
+        "name": "Stress"
+      },
+      "stress_last": {
+        "name": "Stress (ultima misura)"
+      },
+      "last_activity": {
+        "name": "Ultimo allenamento",
+        "state": {
+          "stairs": "Scale",
+          "hill": "Collina / trail",
+          "cycling": "Bicicletta",
+          "running": "Corsa",
+          "walking": "Camminata",
+          "deep_sleep": "Sonno profondo",
+          "light_sleep": "Sonno leggero",
+          "awake": "Sveglio",
+          "swimming": "Nuoto",
+          "other": "Altro",
+          "unknown": "Sconosciuto"
+        }
+      },
+      "last_activity_duration": {
+        "name": "Durata ultimo allenamento"
+      },
+      "last_activity_distance": {
+        "name": "Distanza ultimo allenamento"
+      },
+      "last_activity_calories": {
+        "name": "Calorie ultimo allenamento"
+      },
+      "workouts": {
+        "name": "Allenamenti nel periodo"
+      },
+      "relogin_in": {
+        "name": "Nuovo accesso tra (giorni)"
+      }
+    }
+  }
+}
