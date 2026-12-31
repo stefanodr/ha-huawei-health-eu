@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.11
+
+- Continuous walks of 10 minutes or more now appear as activities.
+- Temporary diagnostic: logs activity type codes and field names only.
+
 ## 1.0.10
 
 - New sleep sensors: min and max SpO2, breathing rate (average, min, max), snoring.
@@ -20,6 +25,11 @@ First release, based on and7ey/huawei_health 1.0.8.
 - Fixed missing icons for "SpO2 during sleep" and "Last activity".
 
 ---
+
+## 1.0.11 (italiano)
+
+- Le camminate continue di almeno 10 minuti ora compaiono come attività.
+- Diagnostica temporanea: scrive nel registro solo codici dei tipi di attività e nomi dei campi.
 
 ## 1.0.10 (italiano)
 

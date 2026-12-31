@@ -439,6 +439,11 @@ def ensure_ok(payload: dict, url: str) -> dict:
 # ── the data controller ──────────────────────────────────────────────────
 
 
+WALK_SPORT_TYPE = 5
+WALK_GAP_MINUTES = 3
+WALK_MIN_MINUTES = 10
+
+
 class HuaweiHealthClient:
     """Reads the account's health data with a self-rotating token pair."""
 
@@ -598,7 +603,11 @@ class HuaweiHealthClient:
         start = day_int(date.today() - timedelta(days=max(days, 1) - 1))
         records = self._by_time_range(
             lambda a, b: self.sports_detail(a, b, SESSION_SPORT_TYPES), start, end)
-        return sport_sessions(records)
+        walks = self._by_time_range(
+            lambda a, b: self.sports_detail(a, b, (WALK_SPORT_TYPE,)), start, end)
+        sessions_found = sport_sessions(records) + walk_sessions(walks)
+        sessions_found.sort(key=lambda session: session["start"])
+        return sessions_found
 
     def health_summary(self, days: int = 3,
                        types: Iterable[int] = (7, 9, 11, 12)) -> list[dict]:
@@ -784,6 +793,15 @@ def sport_sessions(records: Iterable[dict], gap_minutes: int = 15) -> list[dict]
         session["kcal"] = round(session["kcal"], 1)
     sessions.sort(key=lambda session: session["start"])
     return sessions
+
+
+def walk_sessions(records: Iterable[dict]) -> list[dict]:
+    """Camminate continue: pause di pochi minuti al massimo e durata minima.
+
+    Il tipo 5 copre ogni passo della giornata, quindi servono soglie strette.
+    """
+    return [session for session in sport_sessions(records, gap_minutes=WALK_GAP_MINUTES)
+            if session["duration_min"] >= WALK_MIN_MINUTES]
 
 
 def _stamp(ms: float | None) -> datetime | None:
