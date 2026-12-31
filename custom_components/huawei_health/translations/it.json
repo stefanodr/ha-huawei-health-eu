@@ -143,6 +143,24 @@
       },
       "relogin_in": {
         "name": "Nuovo accesso tra (giorni)"
+      },
+      "sleep_spo2_min": {
+        "name": "SpO2 minima nel sonno"
+      },
+      "sleep_spo2_max": {
+        "name": "SpO2 massima nel sonno"
+      },
+      "sleep_breath_rate": {
+        "name": "Respiri al minuto nel sonno"
+      },
+      "sleep_breath_rate_min": {
+        "name": "Respiri al minuto minimi nel sonno"
+      },
+      "sleep_breath_rate_max": {
+        "name": "Respiri al minuto massimi nel sonno"
+      },
+      "sleep_snore": {
+        "name": "Russamento nel sonno"
       }
     }
   }

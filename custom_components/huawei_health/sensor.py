@@ -234,6 +234,42 @@ DESCRIPTIONS: tuple[HuaweiSensorDescription, ...] = (
         icon="mdi:water-percent",
         value=day_value("sleep_spo2", lookback=1),
         attributes=day_date("sleep_spo2", lookback=1)),
+    HuaweiSensorDescription(
+        key="sleep_spo2_min", translation_key="sleep_spo2_min", name="Min SpO2 during sleep",
+        native_unit_of_measurement=PERCENTAGE, state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:water-minus",
+        value=day_value("sleep_spo2_min", lookback=1),
+        attributes=day_date("sleep_spo2_min", lookback=1)),
+    HuaweiSensorDescription(
+        key="sleep_spo2_max", translation_key="sleep_spo2_max", name="Max SpO2 during sleep",
+        native_unit_of_measurement=PERCENTAGE, state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:water-plus",
+        value=day_value("sleep_spo2_max", lookback=1),
+        attributes=day_date("sleep_spo2_max", lookback=1)),
+    HuaweiSensorDescription(
+        key="sleep_breath_rate", translation_key="sleep_breath_rate", name="Breathing rate during sleep",
+        native_unit_of_measurement="br/min", state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:lungs",
+        value=day_value("sleep_breath_rate", lookback=1),
+        attributes=day_date("sleep_breath_rate", lookback=1)),
+    HuaweiSensorDescription(
+        key="sleep_breath_rate_min", translation_key="sleep_breath_rate_min", name="Min breathing rate during sleep",
+        native_unit_of_measurement="br/min", state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:lungs",
+        value=day_value("sleep_breath_rate_min", lookback=1),
+        attributes=day_date("sleep_breath_rate_min", lookback=1)),
+    HuaweiSensorDescription(
+        key="sleep_breath_rate_max", translation_key="sleep_breath_rate_max", name="Max breathing rate during sleep",
+        native_unit_of_measurement="br/min", state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:lungs",
+        value=day_value("sleep_breath_rate_max", lookback=1),
+        attributes=day_date("sleep_breath_rate_max", lookback=1)),
+    HuaweiSensorDescription(
+        key="sleep_snore", translation_key="sleep_snore", name="Snoring during sleep",
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:sleep",
+        value=day_value("sleep_snore", lookback=1),
+        attributes=day_date("sleep_snore", lookback=1)),
     # ── stress ─────────────────────────────────────────────────────────────
     HuaweiSensorDescription(
         key="stress", translation_key="stress", name="Stress", native_unit_of_measurement=UNIT_SCORE,

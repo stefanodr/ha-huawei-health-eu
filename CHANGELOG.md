@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.10
+
+- New sleep sensors: min and max SpO2, breathing rate (average, min, max), snoring.
+- Removed the temporary diagnostic of 1.0.9. Sleep breathing results were not found.
+
 ## 1.0.9
 
 Temporary diagnostic release.
@@ -15,6 +20,11 @@ First release, based on and7ey/huawei_health 1.0.8.
 - Fixed missing icons for "SpO2 during sleep" and "Last activity".
 
 ---
+
+## 1.0.10 (italiano)
+
+- Nuovi sensori del sonno: SpO2 minima e massima, respiri al minuto (media, minimo, massimo), russamento.
+- Rimossa la diagnostica temporanea della 1.0.9. L'esito del respiro nel sonno non è stato trovato.
 
 ## 1.0.9 (italiano)
 
