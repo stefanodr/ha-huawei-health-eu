@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.9
+
+Temporary diagnostic release.
+
+- At startup it looks for sleep breathing data and writes only group codes and field names to the log (no values, dates or tokens).
+
 ## 1.0.8.2
 
 First release, based on and7ey/huawei_health 1.0.8.
@@ -9,6 +15,12 @@ First release, based on and7ey/huawei_health 1.0.8.
 - Fixed missing icons for "SpO2 during sleep" and "Last activity".
 
 ---
+
+## 1.0.9 (italiano)
+
+Versione diagnostica temporanea.
+
+- All'avvio cerca i dati sul respiro nel sonno e scrive nel registro solo i codici dei gruppi e i nomi dei campi (niente valori, date o token).
 
 ## 1.0.8.2 (italiano)
 
