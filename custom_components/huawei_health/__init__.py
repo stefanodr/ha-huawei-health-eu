@@ -29,7 +29,6 @@ from .const import (
     TOKEN_TYPE,
 )
 from .coordinator import HuaweiHealthCoordinator, HuaweiHealthData
-from .probe import async_probe
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -45,8 +44,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.runtime_data = data
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_entry_updated))
-    entry.async_create_background_task(
-        hass, async_probe(hass, data.client), "huawei_health_apnea_probe")
     return True
 
 
