@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13
+
+- Removed the temporary diagnostic.
+
 ## 1.0.12
 
 - Fixed an error when saving the renewed access token.
@@ -31,6 +35,10 @@ First release, based on and7ey/huawei_health 1.0.8.
 - Fixed missing icons for "SpO2 during sleep" and "Last activity".
 
 ---
+
+## 1.0.13 (italiano)
+
+- Rimossa la diagnostica temporanea.
 
 ## 1.0.12 (italiano)
 
