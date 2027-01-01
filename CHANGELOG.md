@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.14
+
+- Temporary diagnostic: reads oxygen, breathing and snoring data for four specific nights and stores them in a local Home Assistant state.
+
 ## 1.0.13
 
 - Removed the temporary diagnostic.
@@ -35,6 +39,10 @@ First release, based on and7ey/huawei_health 1.0.8.
 - Fixed missing icons for "SpO2 during sleep" and "Last activity".
 
 ---
+
+## 1.0.14 (italiano)
+
+- Diagnostica temporanea: legge ossigeno, respiro e russamento di quattro notti e li salva in uno stato locale di Home Assistant.
 
 ## 1.0.13 (italiano)
 
