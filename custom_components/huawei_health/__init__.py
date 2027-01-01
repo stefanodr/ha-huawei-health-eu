@@ -100,8 +100,7 @@ def _save_tokens(hass: HomeAssistant, entry: ConfigEntry, tokens: Tokens) -> Non
     _LOGGER.debug("Stored the rotated Huawei Health token for %s", entry.title)
 
 
-@callback
-def _async_entry_updated(hass: HomeAssistant, entry: ConfigEntry) -> None:
+async def _async_entry_updated(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Reload on an options change only - token saves land on the same listener."""
     data: HuaweiHealthData | None = getattr(entry, "runtime_data", None)
     if data is None or dict(entry.options) == data.options:

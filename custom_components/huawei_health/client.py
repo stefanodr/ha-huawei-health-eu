@@ -442,6 +442,7 @@ def ensure_ok(payload: dict, url: str) -> dict:
 WALK_SPORT_TYPE = 5
 WALK_GAP_MINUTES = 3
 WALK_MIN_MINUTES = 10
+MIN_ACTIVITY_MINUTES = 5
 
 
 class HuaweiHealthClient:
@@ -605,7 +606,9 @@ class HuaweiHealthClient:
             lambda a, b: self.sports_detail(a, b, SESSION_SPORT_TYPES), start, end)
         walks = self._by_time_range(
             lambda a, b: self.sports_detail(a, b, (WALK_SPORT_TYPE,)), start, end)
-        sessions_found = sport_sessions(records) + walk_sessions(walks)
+        sessions_found = [s for s in sport_sessions(records)
+                          if s["duration_min"] >= MIN_ACTIVITY_MINUTES]
+        sessions_found += walk_sessions(walks)
         sessions_found.sort(key=lambda session: session["start"])
         return sessions_found
 

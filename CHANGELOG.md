@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.12
+
+- Fixed an error when saving the renewed access token.
+- Activities shorter than 5 minutes are ignored; recent activities are listed as an attribute.
+- Temporary diagnostic now covers yesterday and today (field names only).
+
 ## 1.0.11
 
 - Continuous walks of 10 minutes or more now appear as activities.
@@ -25,6 +31,12 @@ First release, based on and7ey/huawei_health 1.0.8.
 - Fixed missing icons for "SpO2 during sleep" and "Last activity".
 
 ---
+
+## 1.0.12 (italiano)
+
+- Corretto un errore nel salvataggio del token rinnovato.
+- Ignorate le attività sotto i 5 minuti; le attività recenti sono elencate in un attributo.
+- La diagnostica temporanea copre ieri e oggi (solo nomi dei campi).
 
 ## 1.0.11 (italiano)
 

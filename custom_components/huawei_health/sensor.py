@@ -82,6 +82,13 @@ def session_attributes(data: HuaweiHealthData) -> dict[str, Any]:
         "segments": session["segments"],
         "sport_type": session["sport_type"],
         "device_code": session["device_code"],
+        "recent": [
+            {"type": SPORT_TYPES.get(item["sport_type"], "unknown"),
+             "start": item["start"].strftime("%Y-%m-%d %H:%M"),
+             "duration_min": item["duration_min"],
+             "distance_m": item["distance_m"],
+             "calories_kcal": item["kcal"]}
+            for item in data.sessions[-10:][::-1]],
     }
 
 

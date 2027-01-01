@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 import re
 import time
-from datetime import date
+from datetime import date, timedelta
 
 from .client import HuaweiError, day_int
 
@@ -32,11 +32,12 @@ def field_names(node, prefix: str = "", out: set | None = None) -> set:
 
 def run_probe(client) -> str:
     today = day_int(date.today())
+    yesterday = day_int(date.today() - timedelta(days=1))
     lines = ["SONDA ATTIVITA (solo nomi dei campi)"]
     failed: list[str] = []
     for sport_type in range(1, 41):
         try:
-            response = client.sports_detail(today, today, (sport_type,))
+            response = client.sports_detail(yesterday, today, (sport_type,))
         except HuaweiError:
             failed.append(str(sport_type))
         else:
@@ -56,4 +57,5 @@ async def async_probe(hass, client) -> None:
     except Exception as err:  # la sonda non deve mai disturbare l'integrazione
         _LOGGER.warning("SONDA ATTIVITA interrotta: %s", type(err).__name__)
         return
-    _LOGGER.warning("%s", report)
+    # Il registro di sistema tiene poche righe: il rapporto resta leggibile in uno stato.
+    hass.states.async_set("huawei_health.sonda", "ok", {"report": report})
